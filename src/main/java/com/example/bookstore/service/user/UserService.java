@@ -1,4 +1,8 @@
 package com.example.bookstore.service.user;
 
-public class UserService {
+import com.example.bookstore.dto.request.UserRequest;
+import com.example.bookstore.dto.response.UserResponse;
+
+public interface UserService {
+    UserResponse save(UserRequest userRequest);
 }
