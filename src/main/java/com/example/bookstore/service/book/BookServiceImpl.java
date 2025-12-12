@@ -5,10 +5,13 @@ import com.example.bookstore.dto.response.BookResponse;
 import com.example.bookstore.exception.RuleException;
 import com.example.bookstore.model.Book;
 import com.example.bookstore.repository.BookRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -65,13 +68,26 @@ public class BookServiceImpl implements BookService {
                         .name(book.getName())
                         .price(book.getPrice())
                         .build())
-        .collect(Collectors.toList());
+                .collect(Collectors.toList());
     }
 
     @Override
     public BookResponse findById(Long id) {
-        Book book = bookRepository.findById(id)
-                .orElseThrow(() ->new RuleException("book.not.found"));
-        return  creatBookResponse(book);
+
+        return creatBookResponse(findByIdReturnBook(id));
     }
+
+    @Override
+    @Transactional
+    public void deleteById(Long id) {
+        Book bookById = findByIdReturnBook(id);
+        bookRepository.delete(bookById);
+//        bookById.setDeleted(LocalDateTime.now());
+    }
+    private Book findByIdReturnBook(Long id){
+        return bookRepository.findById(id)
+                .orElseThrow(() -> new RuleException("book.not.found"));
+    }
+
+
 }

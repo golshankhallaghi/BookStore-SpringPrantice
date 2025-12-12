@@ -40,7 +40,12 @@ public class BooKController {
     @GetMapping("/id/{id}")
     public ResponseEntity<BookResponse> findById(@PathVariable Long id) {
         return ResponseEntity.ok(bookService.findById(id));
-
     }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<BookResponse> deleteById(@PathVariable Long id) {
+        bookService.deleteById(id);
+        return ResponseEntity.ok().build();
+    }
+
 
 }
