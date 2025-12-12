@@ -21,7 +21,7 @@ public class UserServiceImpl implements UserService {
         Optional<User> byUsername =
                 userRepository.findByUsername(userRequest.getUsername());
         if (byUsername.isPresent())
-            throw new RuleException("Username already exists");
+            throw new RuleException("Username.already.exists");
         return createUserResponse(userRepository.save(createUser(userRequest)));
     }
     private UserResponse createUserResponse(User user) {

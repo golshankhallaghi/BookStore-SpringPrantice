@@ -2,6 +2,7 @@ package com.example.bookstore.controller;
 
 import com.example.bookstore.dto.response.ExceptionResponse;
 import com.example.bookstore.exception.RuleException;
+import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -15,6 +16,12 @@ import java.util.stream.Collectors;
 
 @ControllerAdvice
 public class ExceptionController {
+    private final MessageSourceAccessor messageSourceAccessor;
+
+    public ExceptionController(MessageSourceAccessor messageSourceAccessor) {
+        this.messageSourceAccessor = messageSourceAccessor;
+    }
+
     @ExceptionHandler(RuleException.class)
     public ResponseEntity<List<ExceptionResponse>> handlerRulException(RuleException ruleException) {
         return ResponseEntity.status(400).body(Collections.singletonList(ruleExeptionToExceptionResponse(ruleException)));
@@ -36,7 +43,7 @@ public class ExceptionController {
 
     private ExceptionResponse ruleExeptionToExceptionResponse(RuleException ruleException) {
         return ExceptionResponse.builder()
-                .message(ruleException.getMessage())
+                .message(messageSourceAccessor.getMessage(ruleException.getMessage()))
                 .code(ruleException.getMessage())
                 .build();
     }
