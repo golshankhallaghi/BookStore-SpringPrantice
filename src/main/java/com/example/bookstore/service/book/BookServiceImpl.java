@@ -1,18 +1,18 @@
 package com.example.bookstore.service.book;
 
 import com.example.bookstore.dto.request.BookRequest;
-import com.example.bookstore.dto.request.UserRequest;
 import com.example.bookstore.dto.response.BookResponse;
-import com.example.bookstore.dto.response.UserResponse;
 import com.example.bookstore.exception.RuleException;
 import com.example.bookstore.model.Book;
-import com.example.bookstore.model.User;
 import com.example.bookstore.repository.BookRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+
 @Service
 public class BookServiceImpl implements BookService {
     private final BookRepository bookRepository;
@@ -55,5 +55,23 @@ public class BookServiceImpl implements BookService {
                         .name(book.getName())
                         .price(book.getPrice())
                         .build());
+    }
+
+    @Override
+    public List<BookResponse> findByName(String name) {
+        return bookRepository.findByNameContains(name)
+                .stream().map(book -> BookResponse.builder()
+                        .id(book.getId())
+                        .name(book.getName())
+                        .price(book.getPrice())
+                        .build())
+        .collect(Collectors.toList());
+    }
+
+    @Override
+    public BookResponse findById(Long id) {
+        Book book = bookRepository.findById(id)
+                .orElseThrow(() ->new RuleException("book.not.found"));
+        return  creatBookResponse(book);
     }
 }

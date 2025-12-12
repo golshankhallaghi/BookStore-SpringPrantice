@@ -1,5 +1,6 @@
 package com.example.bookstore.dto.request;
 
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -12,7 +13,7 @@ public class BookRequest {
     @NotBlank(message = "{book.name.is.blank}")
     private final String name;
     @NotNull(message = "{book.price.is.null}")
-    @NotBlank(message = "{book.price.is.min}")
+    @Min(value = 1, message = "{book.price.min}")
     private final Long price;
 
 }

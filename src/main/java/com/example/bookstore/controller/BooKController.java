@@ -2,6 +2,7 @@ package com.example.bookstore.controller;
 
 import com.example.bookstore.dto.request.BookRequest;
 import com.example.bookstore.dto.response.BookResponse;
+import com.example.bookstore.model.Book;
 import com.example.bookstore.service.book.BookService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -28,6 +29,18 @@ public class BooKController {
     @GetMapping
     public ResponseEntity<Page<BookResponse>> findAll(Pageable pageable) {
         return ResponseEntity.ok(bookService.findAll(pageable));
+    }
+
+    @GetMapping("/{name}")
+    public ResponseEntity<List<BookResponse>> findBynName(@PathVariable String name) {
+        return ResponseEntity.ok(bookService.findByName(name));
+
+    }
+
+    @GetMapping("/id/{id}")
+    public ResponseEntity<BookResponse> findById(@PathVariable Long id) {
+        return ResponseEntity.ok(bookService.findById(id));
+
     }
 
 }
